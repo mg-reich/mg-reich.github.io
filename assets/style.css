@@ -93,7 +93,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 
 /* Images */
 .image { margin-left: 0; margin-right: 0; }
-.image img { width: 100%; }
+/* Fill the column, but never stretch an image past its real size (keeps small icons sharp). */
+.image img { width: auto; max-width: 100%; }
 .image.rounded img { border-radius: 8px; }
 .image figcaption { font-size: 12px; line-height: 1.7; margin-top: 8px; color: var(--text); }
 .image.float-right { float: right; margin: 0 0 16px 32px; }
@@ -142,6 +143,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
   .tagline { font-size: 20px; }
   .row { display: block; }
   .row .spacer { display: none; }
+  /* Small pictograms beside text: keep them icon-sized when columns stack. */
+  .row > .span-1 .image, .row > .span-2 .image { width: 56px; margin-bottom: 8px; }
   .gallery, .gallery.cols-3, .gallery.cols-4 { grid-template-columns: 1fr; gap: 24px; }
   .image.float-right, .image.float-left { float: none; width: 100% !important; margin: 0 0 24px; }
   h1 { font-size: 26px; }
