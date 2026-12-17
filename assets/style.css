@@ -1,0 +1,155 @@
+/* Mary Grace Reich — portfolio */
+:root {
+  --text: #383838;
+  --link: #262626;
+  --muted: #6b6b6b;
+  --rule: #c9c9c9;
+  --bg: #ffffff;
+  --max: 1150px;
+  --pad: clamp(20px, 5vw, 65px);
+  --serif: "Lora", Georgia, serif;
+  --sans: "Open Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --script: "La Belle Aurore", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.8 var(--sans);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:hover { color: #000; }
+:focus-visible { outline: 2px solid #4a6fa5; outline-offset: 3px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* Header */
+.site-header {
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: 60px var(--pad) 40px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo {
+  font: 400 40px/1.2 var(--script);
+  color: var(--text);
+  text-decoration: none;
+}
+.tagline {
+  margin: 4px 0 0;
+  font: 400 24px/1.4 var(--serif);
+}
+.site-header nav { display: flex; gap: 28px; padding-top: 12px; }
+.site-header nav a {
+  font: 400 16px/1.8 var(--sans);
+  text-decoration: none;
+  color: var(--link);
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Content */
+main {
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: 0 var(--pad) 40px;
+}
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--text); margin: 0 0 .6em; }
+h1 { font-size: 30.4px; line-height: 1.4; font-weight: 700; }
+h2 { font-size: 25.6px; line-height: 1.4; font-weight: 400; }
+h3 { font-size: 20.8px; line-height: 1.4; font-weight: 400; }
+h4 { font-size: 17px; line-height: 1.5; font-weight: 700; }
+h2 strong, h1 strong { font-weight: 700; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.6em; }
+li { margin: 0 0 .5em; }
+li > p { margin: 0; }
+li ul, li ol { margin-top: .5em; }
+.align-center { text-align: center; }
+.align-right { text-align: right; }
+.text-large { font-size: 1.15em; }
+.text-small { font-size: .8em; }
+
+.text, .image, .gallery, .quote, hr, .spacer { margin-top: 0; margin-bottom: 24px; }
+.text > :last-child { margin-bottom: 0; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+.spacer { height: 32px; }
+
+/* Columns from the original 12-column layout */
+.row { display: flex; gap: 0 40px; align-items: flex-start; }
+.row > .col { min-width: 0; }
+.span-1 { flex: 1 1 8.333%; }  .span-2 { flex: 2 1 16.667%; } .span-3 { flex: 3 1 25%; }
+.span-4 { flex: 4 1 33.333%; } .span-5 { flex: 5 1 41.667%; } .span-6 { flex: 6 1 50%; }
+.span-7 { flex: 7 1 58.333%; } .span-8 { flex: 8 1 66.667%; } .span-9 { flex: 9 1 75%; }
+.span-10 { flex: 10 1 83.333%; } .span-11 { flex: 11 1 91.667%; } .span-12 { flex: 12 1 100%; }
+
+/* Images */
+.image { margin-left: 0; margin-right: 0; }
+.image img { width: 100%; }
+.image.rounded img { border-radius: 8px; }
+.image figcaption { font-size: 12px; line-height: 1.7; margin-top: 8px; color: var(--text); }
+.image.float-right { float: right; margin: 0 0 16px 32px; }
+.image.float-left { float: left; margin: 0 32px 16px 0; }
+.text::after, .row::after { content: ""; display: table; clear: both; }
+
+/* Quotes */
+.quote { margin: 8px 0 32px; padding: 6%; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { font: 700 18px/1.7 var(--serif); margin: 0; }
+.quote figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
+
+/* Project gallery (home page and "more projects") */
+.gallery {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+}
+.gallery.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.gallery li { margin: 0; }
+.gallery a { display: block; border-radius: 8px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.gallery a:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Footer */
+.site-footer {
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: 24px var(--pad) 48px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.site-footer p { margin: 0; }
+.site-footer .social { display: flex; gap: 14px; }
+.site-footer .social a { color: var(--text); display: inline-flex; }
+
+@media (max-width: 767px) {
+  .site-header { flex-direction: column; align-items: center; text-align: center; padding-top: 32px; padding-bottom: 28px; gap: 12px; }
+  .site-header nav { padding-top: 0; }
+  .tagline { font-size: 20px; }
+  .row { display: block; }
+  .row .spacer { display: none; }
+  .gallery, .gallery.cols-3, .gallery.cols-4 { grid-template-columns: 1fr; gap: 24px; }
+  .image.float-right, .image.float-left { float: none; width: 100% !important; margin: 0 0 24px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  .site-footer { flex-direction: column; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery a { transition: none; }
+  .gallery a:hover { transform: none; }
+}
