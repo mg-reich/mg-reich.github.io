@@ -64,8 +64,8 @@ main {
 }
 h1, h2, h3, h4 { font-family: var(--serif); color: var(--text); margin: 0 0 .6em; }
 h1 { font-size: 30.4px; line-height: 1.4; font-weight: 700; }
-h2 { font-size: 25.6px; line-height: 1.4; font-weight: 400; }
-h3 { font-size: 20.8px; line-height: 1.4; font-weight: 400; }
+h2 { font-size: 28px; line-height: 1.35; font-weight: 400; }
+h3 { font-size: 20px; line-height: 1.4; font-weight: 400; }
 h4 { font-size: 17px; line-height: 1.5; font-weight: 700; }
 h2 strong, h1 strong { font-weight: 700; }
 p { margin: 0 0 1em; }
@@ -145,10 +145,20 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
   .row .spacer { display: none; }
   /* Small pictograms beside text: keep them icon-sized when columns stack. */
   .row > .span-1 .image, .row > .span-2 .image { width: 56px; margin-bottom: 8px; }
+  /* Icon + text rows (About page): icon sits beside its heading; the paragraph runs full width below. */
+  .row:has(> .span-1 .image) { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; margin-bottom: 36px; }
+  .row:has(> .span-1 .image) > .span-1 { grid-column: 1; grid-row: 1; }
+  .row:has(> .span-1 .image) > .span-1 .image { width: 40px; margin: 0; }
+  .row:has(> .span-1 .image) > .col:not(.span-1),
+  .row:has(> .span-1 .image) > .col:not(.span-1) > .text { display: contents; }
+  .row:has(> .span-1 .image) .text > * { grid-column: 1 / -1; }
+  .row:has(> .span-1 .image) .text > h3:first-child { grid-column: 2; grid-row: 1; margin: 0; }
+  .row:has(> .span-1 .image) .text > h3:first-child + * { margin-top: 12px; }
   .gallery, .gallery.cols-3, .gallery.cols-4 { grid-template-columns: 1fr; gap: 24px; }
   .image.float-right, .image.float-left { float: none; width: 100% !important; margin: 0 0 24px; }
-  h1 { font-size: 26px; }
-  h2 { font-size: 22px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 18.5px; }
   .site-footer { flex-direction: column; text-align: center; }
 }
 
